@@ -1,0 +1,6 @@
+Headless Chromium 156.0.8078.79
+PASS 820px. Timeout, retry, recovery, JSON download/import, tamper refusal, tabs, scenario selection, pause and reset.
+PASS 320px. Timeout, retry, recovery, JSON download/import, tamper refusal, tabs, scenario selection, pause and reset.
+PASS 1024px. Timeout, retry, recovery, JSON download/import, tamper refusal, tabs, scenario selection, pause and reset.
+PASS 1440px. Timeout, retry, recovery, JSON download/import, tamper refusal, tabs, scenario selection, pause and reset. Completed and replayed all eight cases.
+PASS 390px. Timeout, retry, recovery, JSON download/import, tamper refusal, tabs, scenario selection, pause and reset. Completed and replayed all eight cases.

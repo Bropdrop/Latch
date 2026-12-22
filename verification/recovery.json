@@ -1,0 +1,254 @@
+{
+  "notice": "Synthetic local seller and payment. The loopback URLs are historical and expire when this process exits.",
+  "before": {
+    "mode": "synthetic",
+    "policy": {
+      "allowedAsset": "demo:usdc",
+      "allowedChain": "eip155:84532",
+      "allowedPayer": "demo:buyer:team",
+      "allowedRecipient": "demo:merchant:weather-api",
+      "allowedResource": "demo:resource:weather-report",
+      "budgetLimit": "20000000",
+      "expiresAt": "2026-12-24T00:00:00.000Z",
+      "id": "demo-policy-v1",
+      "minimumConfirmations": 2,
+      "perPaymentLimit": "12000000",
+      "rollingWindowMs": 86400000
+    },
+    "request": {
+      "amount": "10000000",
+      "asset": "demo:usdc",
+      "chain": "eip155:84532",
+      "intentId": "demo-intent:missing-content",
+      "payer": "demo:buyer:team",
+      "purpose": "Purchase one synthetic weather report",
+      "recipient": "demo:merchant:weather-api",
+      "requestId": "demo-request:missing-content",
+      "resourceId": "demo:resource:weather-report"
+    },
+    "recovery": {
+      "expiresAt": "2026-12-22T14:30:00.000Z",
+      "jobId": "weather-17",
+      "kind": "merchant-job-v1",
+      "resultUrl": "http://127.0.0.1:43991/jobs/weather-17/result",
+      "statusUrl": "http://127.0.0.1:43991/jobs/weather-17/status"
+    },
+    "authorizationStatus": "approved",
+    "refusalReason": null,
+    "paymentStatus": "confirmed",
+    "transferRef": "demo-payment:missing-content",
+    "transactionId": "demo-payment:missing-content",
+    "createdAt": "2026-12-22T14:00:00.000Z",
+    "claimedAt": "2026-12-22T14:00:00.000Z",
+    "settledAt": "2026-12-22T14:01:00.000Z",
+    "deliveryStatus": "not-received",
+    "delivery": null
+  },
+  "methods": [
+    "GET /jobs/weather-17/status",
+    "GET /jobs/weather-17/result"
+  ],
+  "evidence": {
+    "format": "paylatch-coordinator-v1",
+    "mode": "synthetic",
+    "exportedAt": "2026-12-22T14:02:00.000Z",
+    "notice": "Synthetic ledger only. No funds moved.",
+    "policy": {
+      "allowedAsset": "demo:usdc",
+      "allowedChain": "eip155:84532",
+      "allowedPayer": "demo:buyer:team",
+      "allowedRecipient": "demo:merchant:weather-api",
+      "allowedResource": "demo:resource:weather-report",
+      "budgetLimit": "20000000",
+      "expiresAt": "2026-12-24T00:00:00.000Z",
+      "id": "demo-policy-v1",
+      "minimumConfirmations": 2,
+      "perPaymentLimit": "12000000",
+      "rollingWindowMs": 86400000
+    },
+    "expired": false,
+    "budget": {
+      "limit": "20000000",
+      "reserved": "0",
+      "spent": "10000000",
+      "remaining": "10000000"
+    },
+    "purchases": [
+      {
+        "mode": "synthetic",
+        "policy": {
+          "allowedAsset": "demo:usdc",
+          "allowedChain": "eip155:84532",
+          "allowedPayer": "demo:buyer:team",
+          "allowedRecipient": "demo:merchant:weather-api",
+          "allowedResource": "demo:resource:weather-report",
+          "budgetLimit": "20000000",
+          "expiresAt": "2026-12-24T00:00:00.000Z",
+          "id": "demo-policy-v1",
+          "minimumConfirmations": 2,
+          "perPaymentLimit": "12000000",
+          "rollingWindowMs": 86400000
+        },
+        "request": {
+          "amount": "10000000",
+          "asset": "demo:usdc",
+          "chain": "eip155:84532",
+          "intentId": "demo-intent:missing-content",
+          "payer": "demo:buyer:team",
+          "purpose": "Purchase one synthetic weather report",
+          "recipient": "demo:merchant:weather-api",
+          "requestId": "demo-request:missing-content",
+          "resourceId": "demo:resource:weather-report"
+        },
+        "recovery": {
+          "expiresAt": "2026-12-22T14:30:00.000Z",
+          "jobId": "weather-17",
+          "kind": "merchant-job-v1",
+          "resultUrl": "http://127.0.0.1:43991/jobs/weather-17/result",
+          "statusUrl": "http://127.0.0.1:43991/jobs/weather-17/status"
+        },
+        "authorizationStatus": "approved",
+        "refusalReason": null,
+        "paymentStatus": "confirmed",
+        "transferRef": "demo-payment:missing-content",
+        "transactionId": "demo-payment:missing-content",
+        "createdAt": "2026-12-22T14:00:00.000Z",
+        "claimedAt": "2026-12-22T14:00:00.000Z",
+        "settledAt": "2026-12-22T14:01:00.000Z",
+        "deliveryStatus": "received",
+        "delivery": {
+          "deliveryId": "report-17",
+          "intentId": "demo-intent:missing-content",
+          "requestId": "demo-request:missing-content",
+          "resourceId": "demo:resource:weather-report",
+          "sha256": "d97e4f7a7d850222e5411295a4d04919670cda2ef981e5b29e2d126988e8bf43"
+        }
+      }
+    ],
+    "events": [
+      {
+        "seq": 1,
+        "id": null,
+        "type": "reserve",
+        "requestId": "demo-request:missing-content",
+        "at": "2026-12-22T14:00:00.000Z",
+        "code": "AUTHORIZED_AND_RESERVED",
+        "ok": true,
+        "data": {
+          "recovery": {
+            "expiresAt": "2026-12-22T14:30:00.000Z",
+            "jobId": "weather-17",
+            "kind": "merchant-job-v1",
+            "resultUrl": "http://127.0.0.1:43991/jobs/weather-17/result",
+            "statusUrl": "http://127.0.0.1:43991/jobs/weather-17/status"
+          },
+          "request": {
+            "amount": "10000000",
+            "asset": "demo:usdc",
+            "chain": "eip155:84532",
+            "intentId": "demo-intent:missing-content",
+            "payer": "demo:buyer:team",
+            "purpose": "Purchase one synthetic weather report",
+            "recipient": "demo:merchant:weather-api",
+            "requestId": "demo-request:missing-content",
+            "resourceId": "demo:resource:weather-report"
+          }
+        }
+      },
+      {
+        "seq": 2,
+        "id": null,
+        "type": "claim",
+        "requestId": "demo-request:missing-content",
+        "at": "2026-12-22T14:00:00.000Z",
+        "code": "CLAIMED",
+        "ok": true,
+        "data": null
+      },
+      {
+        "seq": 3,
+        "id": null,
+        "type": "claim",
+        "requestId": "demo-request:missing-content",
+        "at": "2026-12-22T14:01:00.000Z",
+        "code": "CLAIM_ALREADY_USED",
+        "ok": false,
+        "data": null
+      },
+      {
+        "seq": 4,
+        "id": null,
+        "type": "reserve",
+        "requestId": "replacement",
+        "at": "2026-12-22T14:01:00.000Z",
+        "code": "INTENT_ALREADY_EXISTS",
+        "ok": false,
+        "data": {
+          "recovery": null,
+          "request": {
+            "amount": "10000000",
+            "asset": "demo:usdc",
+            "chain": "eip155:84532",
+            "intentId": "demo-intent:missing-content",
+            "payer": "demo:buyer:team",
+            "purpose": "Purchase one synthetic weather report",
+            "recipient": "demo:merchant:weather-api",
+            "requestId": "replacement",
+            "resourceId": "demo:resource:weather-report"
+          }
+        }
+      },
+      {
+        "seq": 5,
+        "id": "demo:missing-content:step:1",
+        "type": "notification",
+        "requestId": "demo-request:missing-content",
+        "at": "2026-12-22T14:01:00.000Z",
+        "code": "PAYMENT_CONFIRMED",
+        "ok": true,
+        "data": {
+          "at": "2026-12-22T14:01:00.000Z",
+          "evidence": {
+            "amount": "10000000",
+            "asset": "demo:usdc",
+            "chain": "eip155:84532",
+            "confirmations": 2,
+            "intentId": "demo-intent:missing-content",
+            "kind": "synthetic-payment-receipt",
+            "recipient": "demo:merchant:weather-api",
+            "requestId": "demo-request:missing-content",
+            "sender": "demo:buyer:team",
+            "success": true,
+            "synthetic": true,
+            "transactionId": "demo-payment:missing-content"
+          },
+          "id": "demo:missing-content:step:1",
+          "requestId": "demo-request:missing-content",
+          "type": "payment.confirmed"
+        }
+      },
+      {
+        "seq": 6,
+        "id": "b76bc503-c980-48bc-8f0c-21498b42eb93",
+        "type": "delivery",
+        "requestId": "demo-request:missing-content",
+        "at": "2026-12-22T14:02:00.000Z",
+        "code": "RECOVERED",
+        "ok": true,
+        "data": {
+          "code": "RECOVERED",
+          "delivery": {
+            "deliveryId": "report-17",
+            "intentId": "demo-intent:missing-content",
+            "requestId": "demo-request:missing-content",
+            "resourceId": "demo:resource:weather-report",
+            "sha256": "d97e4f7a7d850222e5411295a4d04919670cda2ef981e5b29e2d126988e8bf43"
+          },
+          "id": "b76bc503-c980-48bc-8f0c-21498b42eb93",
+          "observedAt": "2026-12-22T14:02:00.000Z",
+          "requestId": "demo-request:missing-content"
+        }
+      }
+    ]
+  }
+}

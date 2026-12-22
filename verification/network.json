@@ -1,0 +1,13 @@
+{
+  "kind": "network-probe",
+  "rpc": "https://sepolia.base.org",
+  "chainId": "84532",
+  "observedAt": "2026-12-22T22:12:03.634Z",
+  "blockNumber": "75278274",
+  "blockHash": "0x6eef7ea13d63ba43790f0b502cc58a4d81db311944fa244a3aa9fce074dbbc9e",
+  "methods": [
+    "eth_chainId",
+    "eth_getBlockByNumber"
+  ],
+  "scope": "Single provider observation of the latest L2 block. No payment, receipt, wallet, confirmation depth or consensus checked."
+}

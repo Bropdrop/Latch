@@ -1,0 +1,58 @@
+TAP version 13
+# Subtest: Safe 1.5 module uses a grant once and only calls the fixed token, payer, recipient and amount
+ok 1 - Safe 1.5 module uses a grant once and only calls the fixed token, payer, recipient and amount
+  ---
+  duration_ms: 1758.213195
+  type: 'test'
+  ...
+# Subtest: agent lacks grant, renewal, stop and raw forwarding authority
+ok 2 - agent lacks grant, renewal, stop and raw forwarding authority
+  ---
+  duration_ms: 294.378041
+  type: 'test'
+  ...
+# Subtest: Safe approval cannot change an existing grant, reuse a request or exceed the lifetime budget
+ok 3 - Safe approval cannot change an existing grant, reuse a request or exceed the lifetime budget
+  ---
+  duration_ms: 742.763678
+  type: 'test'
+  ...
+# Subtest: wrong chain and indefinite delegation fail at creation, expiry blocks use at the boundary
+ok 4 - wrong chain and indefinite delegation fail at creation, expiry blocks use at the boundary
+  ---
+  duration_ms: 388.972499
+  type: 'test'
+  ...
+# Subtest: a false token result rolls back the entire Safe call and grant usage
+ok 5 - a false token result rolls back the entire Safe call and grant usage
+  ---
+  duration_ms: 820.452532
+  type: 'test'
+  ...
+# Subtest: agent ownership, another module or an existing allowance prevent delegated use
+ok 6 - agent ownership, another module or an existing allowance prevent delegated use
+  ---
+  duration_ms: 488.145512
+  type: 'test'
+  ...
+# Subtest: read adapter rejects changed request, amount, destination or policy even when the Safe has approved a grant
+ok 7 - read adapter rejects changed request, amount, destination or policy even when the Safe has approved a grant
+  ---
+  duration_ms: 528.317213
+  type: 'test'
+  ...
+# Subtest: module and reader agree on identifier grammar, including whitespace and length boundaries
+ok 8 - module and reader agree on identifier grammar, including whitespace and length boundaries
+  ---
+  duration_ms: 453.084909
+  type: 'test'
+  ...
+1..8
+# tests 8
+# suites 0
+# pass 8
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 13392.243536

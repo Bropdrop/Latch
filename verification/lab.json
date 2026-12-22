@@ -1,0 +1,189 @@
+{
+  "events": [
+    {
+      "at": "2026-12-22T14:00:00.000Z",
+      "id": "demo:late-settlement:step:0",
+      "policyId": "demo-policy-v1",
+      "request": {
+        "amount": "10000000",
+        "asset": "demo:usdc",
+        "chain": "eip155:84532",
+        "intentId": "demo-intent:late-settlement",
+        "payer": "demo:buyer:team",
+        "purpose": "Purchase one synthetic weather report",
+        "recipient": "demo:merchant:weather-api",
+        "requestId": "demo-request:late-settlement",
+        "resourceId": "demo:resource:weather-report"
+      },
+      "type": "purchase.requested"
+    },
+    {
+      "at": "2026-12-22T14:01:00.000Z",
+      "id": "demo:late-settlement:step:1",
+      "requestId": "demo-request:late-settlement",
+      "type": "payment.timed_out"
+    },
+    {
+      "at": "2026-12-22T14:01:00.001Z",
+      "id": "demo-retry:late-settlement:1",
+      "policyId": "demo-policy-v1",
+      "request": {
+        "amount": "10000000",
+        "asset": "demo:usdc",
+        "chain": "eip155:84532",
+        "intentId": "demo-intent:late-settlement",
+        "payer": "demo:buyer:team",
+        "purpose": "Purchase one synthetic weather report",
+        "recipient": "demo:merchant:weather-api",
+        "requestId": "demo-request:late-settlement:replacement:1",
+        "resourceId": "demo:resource:weather-report"
+      },
+      "type": "purchase.requested"
+    },
+    {
+      "at": "2026-12-22T14:02:00.000Z",
+      "id": "demo:late-settlement:step:2",
+      "requestId": "demo-request:late-settlement",
+      "type": "payment.recovery_requested"
+    },
+    {
+      "at": "2026-12-22T14:03:00.000Z",
+      "evidence": {
+        "amount": "10000000",
+        "asset": "demo:usdc",
+        "chain": "eip155:84532",
+        "confirmations": 2,
+        "intentId": "demo-intent:late-settlement",
+        "kind": "synthetic-payment-receipt",
+        "recipient": "demo:merchant:weather-api",
+        "requestId": "demo-request:late-settlement",
+        "sender": "demo:buyer:team",
+        "success": true,
+        "synthetic": true,
+        "transactionId": "demo-payment:late-settlement"
+      },
+      "id": "demo:late-settlement:step:3",
+      "requestId": "demo-request:late-settlement",
+      "type": "payment.confirmed"
+    },
+    {
+      "at": "2026-12-22T14:04:00.000Z",
+      "evidence": {
+        "deliveryId": "demo-delivery:late-settlement",
+        "intentId": "demo-intent:late-settlement",
+        "kind": "synthetic-delivery-receipt",
+        "requestId": "demo-request:late-settlement",
+        "resourceId": "demo:resource:weather-report",
+        "resultSummary": "Synthetic weather report received. This is demonstration data, not a real forecast.",
+        "status": "delivered",
+        "synthetic": true
+      },
+      "id": "demo:late-settlement:step:4",
+      "requestId": "demo-request:late-settlement",
+      "type": "content.received"
+    }
+  ],
+  "expected": {
+    "budget": {
+      "decimals": 6,
+      "limit": "20000000",
+      "refunded": "0",
+      "remaining": "10000000",
+      "reserved": "0",
+      "spent": "10000000",
+      "symbol": "USDC"
+    },
+    "lastResult": {
+      "code": "CONTENT_RECEIVED",
+      "message": "The matching synthetic result was received. This establishes recorded delivery, not content quality or external truth.",
+      "ok": true
+    },
+    "now": "2026-12-22T14:04:00.000Z",
+    "outcomes": [
+      {
+        "accepted": true,
+        "code": "AUTHORIZED_AND_RESERVED"
+      },
+      {
+        "accepted": true,
+        "code": "SETTLEMENT_UNCERTAIN"
+      },
+      {
+        "accepted": false,
+        "code": "INTENT_ALREADY_EXISTS"
+      },
+      {
+        "accepted": true,
+        "code": "RECOVERY_REQUESTED"
+      },
+      {
+        "accepted": true,
+        "code": "PAYMENT_CONFIRMED"
+      },
+      {
+        "accepted": true,
+        "code": "CONTENT_RECEIVED"
+      }
+    ],
+    "requests": [
+      {
+        "authorizationStatus": "approved",
+        "binding": {
+          "amount": "10000000",
+          "asset": "demo:usdc",
+          "chain": "eip155:84532",
+          "intentId": "demo-intent:late-settlement",
+          "payer": "demo:buyer:team",
+          "purpose": "Purchase one synthetic weather report",
+          "recipient": "demo:merchant:weather-api",
+          "requestId": "demo-request:late-settlement",
+          "resourceId": "demo:resource:weather-report"
+        },
+        "confirmedAt": "2026-12-22T14:03:00.000Z",
+        "deliveryEvidence": {
+          "deliveryId": "demo-delivery:late-settlement",
+          "intentId": "demo-intent:late-settlement",
+          "kind": "synthetic-delivery-receipt",
+          "requestId": "demo-request:late-settlement",
+          "resourceId": "demo:resource:weather-report",
+          "resultSummary": "Synthetic weather report received. This is demonstration data, not a real forecast.",
+          "status": "delivered",
+          "synthetic": true
+        },
+        "deliveryStatus": "received",
+        "paymentStatus": "confirmed",
+        "recoveryCount": 1,
+        "refunds": [],
+        "transactionId": "demo-payment:late-settlement"
+      }
+    ],
+    "transactionUses": {
+      "demo-payment:late-settlement": "[\"payment\",\"demo-request:late-settlement\"]"
+    }
+  },
+  "format": "ground-truth-payment-lab",
+  "initial": {
+    "policy": {
+      "allowedAsset": "demo:usdc",
+      "allowedChain": "eip155:84532",
+      "allowedPayer": "demo:buyer:team",
+      "allowedRecipient": "demo:merchant:weather-api",
+      "allowedResource": "demo:resource:weather-report",
+      "budgetLimit": "20000000",
+      "expiresAt": "2026-12-24T00:00:00.000Z",
+      "id": "demo-policy-v1",
+      "minimumConfirmations": 2,
+      "perPaymentLimit": "12000000",
+      "rollingWindowMs": 86400000
+    },
+    "startedAt": "2026-12-22T14:00:00.000Z"
+  },
+  "notice": "Wholly synthetic. Replay checks internal consistency only; this file is not authenticated evidence of a real payment.",
+  "synthetic": true,
+  "version": 1,
+  "scenario": {
+    "id": "late-settlement",
+    "retryCount": 1,
+    "stepIndex": 5
+  }
+}

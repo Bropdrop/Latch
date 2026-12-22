@@ -1,0 +1,886 @@
+TAP version 13
+# Subtest: unsupported operations, unbounded amounts and extra instructions never reach the grant reader
+ok 1 - unsupported operations, unbounded amounts and extra instructions never reach the grant reader
+  ---
+  duration_ms: 50.534374
+  type: 'test'
+  ...
+# Subtest: wrong chain, missing data and a changed block cannot yield a grant match
+ok 2 - wrong chain, missing data and a changed block cannot yield a grant match
+  ---
+  duration_ms: 28.678402
+  type: 'test'
+  ...
+# Subtest: observes only the original approval, then matches its transfer after policy expiry
+ok 3 - observes only the original approval, then matches its transfer after policy expiry
+  ---
+  duration_ms: 258.379036
+  type: 'test'
+  ...
+# Subtest: unsupported profile, synthetic assets and unbound purchases never call the wallet
+ok 4 - unsupported profile, synthetic assets and unbound purchases never call the wallet
+  ---
+  duration_ms: 1.827031
+  type: 'test'
+  ...
+# Subtest: pending states, expiry, conflicting provider metadata and caller flags cannot trigger RPC
+ok 5 - pending states, expiry, conflicting provider metadata and caller flags cannot trigger RPC
+  ---
+  duration_ms: 5.471589
+  type: 'test'
+  ...
+# Subtest: provider and RPC outages are pending without spilling exception or reply text
+ok 6 - provider and RPC outages are pending without spilling exception or reply text
+  ---
+  duration_ms: 4.281912
+  type: 'test'
+  ...
+# Subtest: structured status or single JSON text result still requires sufficient exact RPC evidence
+ok 7 - structured status or single JSON text result still requires sufficient exact RPC evidence
+  ---
+  duration_ms: 154.557067
+  type: 'test'
+  ...
+# Subtest: durable provider observation consumes adapter output and leaves delivery separate
+ok 8 - durable provider observation consumes adapter output and leaves delivery separate
+  ---
+  duration_ms: 765.290756
+  type: 'test'
+  ...
+# Subtest: five processes compete for two reservations and race one dispatch claim
+ok 9 - five processes compete for two reservations and race one dispatch claim
+  ---
+  duration_ms: 2677.917198
+  type: 'test'
+  ...
+# Subtest: a process killed after commit cannot reissue or replace the purchase on restart
+ok 10 - a process killed after commit cannot reissue or replace the purchase on restart
+  ---
+  duration_ms: 481.388011
+  type: 'test'
+  ...
+# Subtest: policy and mode cannot be changed by opening another connection, even after policy expiry
+ok 11 - policy and mode cannot be changed by opening another connection, even after policy expiry
+  ---
+  duration_ms: 153.429828
+  type: 'test'
+  ...
+# Subtest: late evidence starts the rolling window at first observation, while unclaimed reserves never age out
+ok 12 - late evidence starts the rolling window at first observation, while unclaimed reserves never age out
+  ---
+  duration_ms: 881.809319
+  type: 'test'
+  ...
+# Subtest: deduplication covers rejected observations, transaction hash casing and cross-purchase reuse
+ok 13 - deduplication covers rejected observations, transaction hash casing and cross-purchase reuse
+  ---
+  duration_ms: 350.293579
+  type: 'test'
+  ...
+# Subtest: timeout and valid receipt commute across separate connections with different source timestamps
+ok 14 - timeout and valid receipt commute across separate connections with different source timestamps
+  ---
+  duration_ms: 291.333039
+  type: 'test'
+  ...
+# Subtest: a registered provider request cannot be claimed or settled with synthetic inputs, outages preserve exposure
+ok 15 - a registered provider request cannot be claimed or settled with synthetic inputs, outages preserve exposure
+  ---
+  duration_ms: 29.589285
+  type: 'test'
+  ...
+# Subtest: schema rejection precedes persistence and cannot be bypassed using extra callback fields
+ok 16 - schema rejection precedes persistence and cannot be bypassed using extra callback fields
+  ---
+  duration_ms: 13.594536
+  type: 'test'
+  ...
+# Subtest: an unsupported provider binding has an explicit refusal and never reaches the wallet
+ok 17 - an unsupported provider binding has an explicit refusal and never reaches the wallet
+  ---
+  duration_ms: 17.439436
+  type: 'test'
+  ...
+# Subtest: a pending provider hash remains pinned across restart and cannot be replaced or reused
+ok 18 - a pending provider hash remains pinned across restart and cannot be replaced or reused
+  ---
+  duration_ms: 288.581612
+  type: 'test'
+  ...
+# Subtest: expiry while waiting for a delivery commit keeps the ledger paid and undelivered
+ok 19 - expiry while waiting for a delivery commit keeps the ledger paid and undelivered
+  ---
+  duration_ms: 277.318745
+  type: 'test'
+  ...
+# Subtest: fixture 'late-settlement' preserves every intermediate state on export and replay
+ok 20 - fixture 'late-settlement' preserves every intermediate state on export and replay
+  ---
+  duration_ms: 311.054515
+  type: 'test'
+  ...
+# Subtest: fixture 'missing-content' preserves every intermediate state on export and replay
+ok 21 - fixture 'missing-content' preserves every intermediate state on export and replay
+  ---
+  duration_ms: 43.804192
+  type: 'test'
+  ...
+# Subtest: fixture 'job-recovery' preserves every intermediate state on export and replay
+ok 22 - fixture 'job-recovery' preserves every intermediate state on export and replay
+  ---
+  duration_ms: 316.046961
+  type: 'test'
+  ...
+# Subtest: fixture 'wrong-recipient' preserves every intermediate state on export and replay
+ok 23 - fixture 'wrong-recipient' preserves every intermediate state on export and replay
+  ---
+  duration_ms: 262.746236
+  type: 'test'
+  ...
+# Subtest: fixture 'duplicate-callback' preserves every intermediate state on export and replay
+ok 24 - fixture 'duplicate-callback' preserves every intermediate state on export and replay
+  ---
+  duration_ms: 393.582924
+  type: 'test'
+  ...
+# Subtest: fixture 'refund-lifecycle' preserves every intermediate state on export and replay
+ok 25 - fixture 'refund-lifecycle' preserves every intermediate state on export and replay
+  ---
+  duration_ms: 168.359602
+  type: 'test'
+  ...
+# Subtest: fixture 'policy-refusal' preserves every intermediate state on export and replay
+ok 26 - fixture 'policy-refusal' preserves every intermediate state on export and replay
+  ---
+  duration_ms: 15.811186
+  type: 'test'
+  ...
+# Subtest: fixture 'clean-success' preserves every intermediate state on export and replay
+ok 27 - fixture 'clean-success' preserves every intermediate state on export and replay
+  ---
+  duration_ms: 66.053219
+  type: 'test'
+  ...
+# Subtest: timeout preserves the reserve; fresh purchase is blocked while original recovery does not spend
+ok 28 - timeout preserves the reserve; fresh purchase is blocked while original recovery does not spend
+  ---
+  duration_ms: 11.955969
+  type: 'test'
+  ...
+# Subtest: two pending reservations consume aggregate budget before either settles
+ok 29 - two pending reservations consume aggregate budget before either settles
+  ---
+  duration_ms: 4.695146
+  type: 'test'
+  ...
+# Subtest: one base unit over the per-purchase cap is refused; exact cap is accepted
+ok 30 - one base unit over the per-purchase cap is refused; exact cap is accepted
+  ---
+  duration_ms: 11.811602
+  type: 'test'
+  ...
+# Subtest: authorization binds chain
+ok 31 - authorization binds chain
+  ---
+  duration_ms: 8.386985
+  type: 'test'
+  ...
+# Subtest: authorization binds asset
+ok 32 - authorization binds asset
+  ---
+  duration_ms: 0.532135
+  type: 'test'
+  ...
+# Subtest: authorization binds recipient
+ok 33 - authorization binds recipient
+  ---
+  duration_ms: 0.15187
+  type: 'test'
+  ...
+# Subtest: authorization binds payer
+ok 34 - authorization binds payer
+  ---
+  duration_ms: 1.053613
+  type: 'test'
+  ...
+# Subtest: authorization binds resourceId
+ok 35 - authorization binds resourceId
+  ---
+  duration_ms: 1.331232
+  type: 'test'
+  ...
+# Subtest: policy ID and expiry are enforced before reserving; settlement can arrive after expiry
+ok 36 - policy ID and expiry are enforced before reserving; settlement can arrive after expiry
+  ---
+  duration_ms: 0.576301
+  type: 'test'
+  ...
+# Subtest: settlement rejects mismatching requestId without releasing reserve
+ok 37 - settlement rejects mismatching requestId without releasing reserve
+  ---
+  duration_ms: 1.023396
+  type: 'test'
+  ...
+# Subtest: settlement rejects mismatching intentId without releasing reserve
+ok 38 - settlement rejects mismatching intentId without releasing reserve
+  ---
+  duration_ms: 0.249217
+  type: 'test'
+  ...
+# Subtest: settlement rejects mismatching chain without releasing reserve
+ok 39 - settlement rejects mismatching chain without releasing reserve
+  ---
+  duration_ms: 0.290168
+  type: 'test'
+  ...
+# Subtest: settlement rejects mismatching asset without releasing reserve
+ok 40 - settlement rejects mismatching asset without releasing reserve
+  ---
+  duration_ms: 0.233393
+  type: 'test'
+  ...
+# Subtest: settlement rejects mismatching sender without releasing reserve
+ok 41 - settlement rejects mismatching sender without releasing reserve
+  ---
+  duration_ms: 1.597034
+  type: 'test'
+  ...
+# Subtest: settlement rejects mismatching recipient without releasing reserve
+ok 42 - settlement rejects mismatching recipient without releasing reserve
+  ---
+  duration_ms: 1.303249
+  type: 'test'
+  ...
+# Subtest: settlement rejects mismatching amount without releasing reserve
+ok 43 - settlement rejects mismatching amount without releasing reserve
+  ---
+  duration_ms: 0.247374
+  type: 'test'
+  ...
+# Subtest: incomplete, unsuccessful and non-synthetic receipts cannot confirm payment
+ok 44 - incomplete, unsuccessful and non-synthetic receipts cannot confirm payment
+  ---
+  duration_ms: 1.066702
+  type: 'test'
+  ...
+# Subtest: same event and same receipt under a new ID are idempotent; conflicting event ID is rejected
+ok 45 - same event and same receipt under a new ID are idempotent; conflicting event ID is rejected
+  ---
+  duration_ms: 0.415808
+  type: 'test'
+  ...
+# Subtest: rejected event IDs cannot be reused with corrected details
+ok 46 - rejected event IDs cannot be reused with corrected details
+  ---
+  duration_ms: 5.56492
+  type: 'test'
+  ...
+# Subtest: same request may be recovered; reusing its ID for a different amount is refused
+ok 47 - same request may be recovered; reusing its ID for a different amount is refused
+  ---
+  duration_ms: 0.843625
+  type: 'test'
+  ...
+# Subtest: replaying an identical refused purchase preserves refusal under the original or a new event ID
+ok 48 - replaying an identical refused purchase preserves refusal under the original or a new event ID
+  ---
+  duration_ms: 3.390104
+  type: 'test'
+  ...
+# Subtest: one transaction cannot settle two purchase requests
+ok 49 - one transaction cannot settle two purchase requests
+  ---
+  duration_ms: 1.271121
+  type: 'test'
+  ...
+# Subtest: hex transaction identity survives casing changes across payments, refunds and replay
+ok 50 - hex transaction identity survives casing changes across payments, refunds and replay
+  ---
+  duration_ms: 7.454136
+  type: 'test'
+  ...
+# Subtest: content may arrive before settlement; neither state is inferred from the other
+ok 51 - content may arrive before settlement; neither state is inferred from the other
+  ---
+  duration_ms: 4.665842
+  type: 'test'
+  ...
+# Subtest: partial then full refunds require matching evidence and never restore the budget early
+ok 52 - partial then full refunds require matching evidence and never restore the budget early
+  ---
+  duration_ms: 1.301287
+  type: 'test'
+  ...
+# Subtest: refund attempts cannot exceed original value or use unrelated evidence
+ok 53 - refund attempts cannot exceed original value or use unrelated evidence
+  ---
+  duration_ms: 13.597311
+  type: 'test'
+  ...
+# Subtest: refund evidence is deduplicated and a payment transaction cannot masquerade as its refund
+ok 54 - refund evidence is deduplicated and a payment transaction cannot masquerade as its refund
+  ---
+  duration_ms: 6.693677
+  type: 'test'
+  ...
+# Subtest: delimiter-containing request and refund IDs cannot alias transaction-use identity
+ok 55 - delimiter-containing request and refund IDs cannot alias transaction-use identity
+  ---
+  duration_ms: 6.84874
+  type: 'test'
+  ...
+# Subtest: rolling window keeps indefinite uncertainty and ages settled gross spend out at exactly 24 hours
+ok 56 - rolling window keeps indefinite uncertainty and ages settled gross spend out at exactly 24 hours
+  ---
+  duration_ms: 11.377346
+  type: 'test'
+  ...
+# Subtest: new stale events cannot roll the budget clock back, and a later timeout cannot undo confirmation
+ok 57 - new stale events cannot roll the budget clock back, and a later timeout cannot undo confirmation
+  ---
+  duration_ms: 6.552053
+  type: 'test'
+  ...
+# Subtest: integer base units remain exact above JavaScript safe-integer precision
+ok 58 - integer base units remain exact above JavaScript safe-integer precision
+  ---
+  duration_ms: 4.847736
+  type: 'test'
+  ...
+# Subtest: malformed or unsupported amount "0" cannot reserve funds
+ok 59 - malformed or unsupported amount "0" cannot reserve funds
+  ---
+  duration_ms: 0.478503
+  type: 'test'
+  ...
+# Subtest: malformed or unsupported amount "-1" cannot reserve funds
+ok 60 - malformed or unsupported amount "-1" cannot reserve funds
+  ---
+  duration_ms: 9.036616
+  type: 'test'
+  ...
+# Subtest: malformed or unsupported amount "01" cannot reserve funds
+ok 61 - malformed or unsupported amount "01" cannot reserve funds
+  ---
+  duration_ms: 0.328446
+  type: 'test'
+  ...
+# Subtest: malformed or unsupported amount "1.1" cannot reserve funds
+ok 62 - malformed or unsupported amount "1.1" cannot reserve funds
+  ---
+  duration_ms: 0.259302
+  type: 'test'
+  ...
+# Subtest: malformed or unsupported amount "1e6" cannot reserve funds
+ok 63 - malformed or unsupported amount "1e6" cannot reserve funds
+  ---
+  duration_ms: 1.169417
+  type: 'test'
+  ...
+# Subtest: malformed or unsupported amount " 1" cannot reserve funds
+ok 64 - malformed or unsupported amount " 1" cannot reserve funds
+  ---
+  duration_ms: 0.794601
+  type: 'test'
+  ...
+# Subtest: malformed or unsupported amount "1 " cannot reserve funds
+ok 65 - malformed or unsupported amount "1 " cannot reserve funds
+  ---
+  duration_ms: 0.127452
+  type: 'test'
+  ...
+# Subtest: malformed or unsupported amount "9999999999999999999999999999999999999999" cannot reserve funds
+ok 66 - malformed or unsupported amount "9999999999999999999999999999999999999999" cannot reserve funds
+  ---
+  duration_ms: 0.246343
+  type: 'test'
+  ...
+# Subtest: malformed or unsupported amount 1 cannot reserve funds
+ok 67 - malformed or unsupported amount 1 cannot reserve funds
+  ---
+  duration_ms: 0.175525
+  type: 'test'
+  ...
+# Subtest: malformed or unsupported amount null cannot reserve funds
+ok 68 - malformed or unsupported amount null cannot reserve funds
+  ---
+  duration_ms: 0.134253
+  type: 'test'
+  ...
+# Subtest: state and input are immutable; caller edits cannot alter the admitted request
+ok 69 - state and input are immutable; caller edits cannot alter the admitted request
+  ---
+  duration_ms: 5.886325
+  type: 'test'
+  ...
+# Subtest: bundle outcome changes, omitted events, extra fields and scenario cursor changes are refused
+ok 70 - bundle outcome changes, omitted events, extra fields and scenario cursor changes are refused
+  ---
+  duration_ms: 29.891928
+  type: 'test'
+  ...
+# Subtest: generic engine replay supports recorded rejected evidence but refuses a falsely claimed successful outcome
+ok 71 - generic engine replay supports recorded rejected evidence but refuses a falsely claimed successful outcome
+  ---
+  duration_ms: 6.523078
+  type: 'test'
+  ...
+# Subtest: rejected non-string timeline fields remain inspectable and replayable
+ok 72 - rejected non-string timeline fields remain inspectable and replayable
+  ---
+  duration_ms: 19.244456
+  type: 'test'
+  ...
+# Subtest: bounded strict JSON import rejects unsafe keys, nesting, non-JSON values and excessive event lists
+ok 73 - bounded strict JSON import rejects unsafe keys, nesting, non-JSON values and excessive event lists
+  ---
+  duration_ms: 153.558817
+  type: 'test'
+  ...
+# Subtest: reserved dictionary identifiers are rejected and inherited names are not mistaken for events
+ok 74 - reserved dictionary identifiers are rejected and inherited names are not mistaken for events
+  ---
+  duration_ms: 3.154387
+  type: 'test'
+  ...
+# Subtest: unknown event fields, noncanonical dates and unsupported event types fail closed
+ok 75 - unknown event fields, noncanonical dates and unsupported event types fail closed
+  ---
+  duration_ms: 0.641589
+  type: 'test'
+  ...
+# Subtest: scenario imports cannot substitute an arbitrary self-consistent engine ledger
+ok 76 - scenario imports cannot substitute an arbitrary self-consistent engine ledger
+  ---
+  duration_ms: 21.541436
+  type: 'test'
+  ...
+# Subtest: replay refuses reclassification and sparse arrays that serialize like an empty journal
+ok 77 - replay refuses reclassification and sparse arrays that serialize like an empty journal
+  ---
+  duration_ms: 0.818988
+  type: 'test'
+  ...
+# Subtest: deep rejected input cannot disable subsequent observation of the reserved purchase
+ok 78 - deep rejected input cannot disable subsequent observation of the reserved purchase
+  ---
+  duration_ms: 1.638476
+  type: 'test'
+  ...
+# Subtest: probe cannot precede authorization even in a self-consistent synthetic bundle
+ok 79 - probe cannot precede authorization even in a self-consistent synthetic bundle
+  ---
+  duration_ms: 38.455499
+  type: 'test'
+  ...
+# Subtest: a burst of retries cannot prevent completing or replaying the original purchase
+ok 80 - a burst of retries cannot prevent completing or replaying the original purchase
+  ---
+  duration_ms: 2998.933805
+  type: 'test'
+  ...
+# Subtest: verified means one exact observed transfer, with deliberately limited claims
+ok 81 - verified means one exact observed transfer, with deliberately limited claims
+  ---
+  duration_ms: 50.456347
+  type: 'test'
+  ...
+# Subtest: malformed top-level evidence fails closed without throwing
+ok 82 - malformed top-level evidence fails closed without throwing
+  ---
+  duration_ms: 0.568559
+  type: 'test'
+  ...
+# Subtest: hexadecimal letter case is normalized without pretending to check address ownership
+ok 83 - hexadecimal letter case is normalized without pretending to check address ownership
+  ---
+  duration_ms: 0.514387
+  type: 'test'
+  ...
+# Subtest: refuses duplicate transaction in canonical block
+ok 84 - refuses duplicate transaction in canonical block
+  ---
+  duration_ms: 0.336448
+  type: 'test'
+  ...
+# Subtest: refuses decimal height masquerading as hex quantity
+ok 85 - refuses decimal height masquerading as hex quantity
+  ---
+  duration_ms: 0.7538
+  type: 'test'
+  ...
+# Subtest: refuses oversized height beyond a uint256
+ok 86 - refuses oversized height beyond a uint256
+  ---
+  duration_ms: 17.490303
+  type: 'test'
+  ...
+# Subtest: refuses wrong observed chain
+ok 87 - refuses wrong observed chain
+  ---
+  duration_ms: 1.555672
+  type: 'test'
+  ...
+# Subtest: refuses transaction chain contradicts RPC
+ok 88 - refuses transaction chain contradicts RPC
+  ---
+  duration_ms: 0.657955
+  type: 'test'
+  ...
+# Subtest: refuses lookalike token has same event
+ok 89 - refuses lookalike token has same event
+  ---
+  duration_ms: 2.594521
+  type: 'test'
+  ...
+# Subtest: refuses wrong sender
+ok 90 - refuses wrong sender
+  ---
+  duration_ms: 21.42415
+  type: 'test'
+  ...
+# Subtest: refuses wrong recipient
+ok 91 - refuses wrong recipient
+  ---
+  duration_ms: 0.455959
+  type: 'test'
+  ...
+# Subtest: refuses wrong amount by one base unit
+ok 92 - refuses wrong amount by one base unit
+  ---
+  duration_ms: 0.224899
+  type: 'test'
+  ...
+# Subtest: refuses failed receipt with apparent Transfer log
+ok 93 - refuses failed receipt with apparent Transfer log
+  ---
+  duration_ms: 0.18501
+  type: 'test'
+  ...
+# Subtest: refuses unrecognized success-like status
+ok 94 - refuses unrecognized success-like status
+  ---
+  duration_ms: 0.133352
+  type: 'test'
+  ...
+# Subtest: refuses wrong receipt transaction hash
+ok 95 - refuses wrong receipt transaction hash
+  ---
+  duration_ms: 0.155996
+  type: 'test'
+  ...
+# Subtest: refuses wrong transaction body hash
+ok 96 - refuses wrong transaction body hash
+  ---
+  duration_ms: 9.48086
+  type: 'test'
+  ...
+# Subtest: refuses different submitter across transaction and receipt
+ok 97 - refuses different submitter across transaction and receipt
+  ---
+  duration_ms: 3.012012
+  type: 'test'
+  ...
+# Subtest: refuses different target across transaction and receipt
+ok 98 - refuses different target across transaction and receipt
+  ---
+  duration_ms: 0.949955
+  type: 'test'
+  ...
+# Subtest: refuses transaction block hash inconsistent
+ok 99 - refuses transaction block hash inconsistent
+  ---
+  duration_ms: 0.467406
+  type: 'test'
+  ...
+# Subtest: refuses transaction block number inconsistent
+ok 100 - refuses transaction block number inconsistent
+  ---
+  duration_ms: 0.169406
+  type: 'test'
+  ...
+# Subtest: refuses transaction index inconsistent
+ok 101 - refuses transaction index inconsistent
+  ---
+  duration_ms: 0.181334
+  type: 'test'
+  ...
+# Subtest: refuses receipt block no longer canonical
+ok 102 - refuses receipt block no longer canonical
+  ---
+  duration_ms: 4.646372
+  type: 'test'
+  ...
+# Subtest: refuses canonical block at wrong height
+ok 103 - refuses canonical block at wrong height
+  ---
+  duration_ms: 0.278161
+  type: 'test'
+  ...
+# Subtest: refuses canonical block lists a different transaction
+ok 104 - refuses canonical block lists a different transaction
+  ---
+  duration_ms: 0.190698
+  type: 'test'
+  ...
+# Subtest: refuses canonical block lacks transaction index
+ok 105 - refuses canonical block lacks transaction index
+  ---
+  duration_ms: 0.160633
+  type: 'test'
+  ...
+# Subtest: refuses no transfer log
+ok 106 - refuses no transfer log
+  ---
+  duration_ms: 0.167073
+  type: 'test'
+  ...
+# Subtest: refuses wrong event topic
+ok 107 - refuses wrong event topic
+  ---
+  duration_ms: 0.180954
+  type: 'test'
+  ...
+# Subtest: refuses removed log
+ok 108 - refuses removed log
+  ---
+  duration_ms: 6.015531
+  type: 'test'
+  ...
+# Subtest: refuses log for different transaction
+ok 109 - refuses log for different transaction
+  ---
+  duration_ms: 0.52936
+  type: 'test'
+  ...
+# Subtest: refuses log for different block
+ok 110 - refuses log for different block
+  ---
+  duration_ms: 5.691402
+  type: 'test'
+  ...
+# Subtest: refuses log for different transaction index
+ok 111 - refuses log for different transaction index
+  ---
+  duration_ms: 0.718717
+  type: 'test'
+  ...
+# Subtest: refuses malformed address hex
+ok 112 - refuses malformed address hex
+  ---
+  duration_ms: 4.833214
+  type: 'test'
+  ...
+# Subtest: refuses noncanonical hex quantity
+ok 113 - refuses noncanonical hex quantity
+  ---
+  duration_ms: 0.33148
+  type: 'test'
+  ...
+# Subtest: refuses numeric receipt status instead of RPC hex
+ok 114 - refuses numeric receipt status instead of RPC hex
+  ---
+  duration_ms: 0.1455
+  type: 'test'
+  ...
+# Subtest: refuses odd-length event data
+ok 115 - refuses odd-length event data
+  ---
+  duration_ms: 5.176263
+  type: 'test'
+  ...
+# Subtest: refuses too-short event data
+ok 116 - refuses too-short event data
+  ---
+  duration_ms: 0.313314
+  type: 'test'
+  ...
+# Subtest: refuses extra Transfer topic
+ok 117 - refuses extra Transfer topic
+  ---
+  duration_ms: 0.187043
+  type: 'test'
+  ...
+# Subtest: refuses nonzero ABI address padding
+ok 118 - refuses nonzero ABI address padding
+  ---
+  duration_ms: 0.266553
+  type: 'test'
+  ...
+# Subtest: refuses missing log removal state
+ok 119 - refuses missing log removal state
+  ---
+  duration_ms: 32.548753
+  type: 'test'
+  ...
+# Subtest: refuses missing logs array
+ok 120 - refuses missing logs array
+  ---
+  duration_ms: 0.314926
+  type: 'test'
+  ...
+# Subtest: refuses duplicate log index
+ok 121 - refuses duplicate log index
+  ---
+  duration_ms: 0.399624
+  type: 'test'
+  ...
+# Subtest: refuses duplicate matching event with different log index
+ok 122 - refuses duplicate matching event with different log index
+  ---
+  duration_ms: 6.573704
+  type: 'test'
+  ...
+# Subtest: refuses another expected-token transfer to another party
+ok 123 - refuses another expected-token transfer to another party
+  ---
+  duration_ms: 0.608049
+  type: 'test'
+  ...
+# Subtest: keeps missing chain identity pending
+ok 124 - keeps missing chain identity pending
+  ---
+  duration_ms: 14.628388
+  type: 'test'
+  ...
+# Subtest: keeps missing receipt pending
+ok 125 - keeps missing receipt pending
+  ---
+  duration_ms: 0.333354
+  type: 'test'
+  ...
+# Subtest: keeps missing receipt success information pending
+ok 126 - keeps missing receipt success information pending
+  ---
+  duration_ms: 4.278246
+  type: 'test'
+  ...
+# Subtest: keeps missing transaction pending
+ok 127 - keeps missing transaction pending
+  ---
+  duration_ms: 0.273293
+  type: 'test'
+  ...
+# Subtest: keeps transaction has not been mined pending
+ok 128 - keeps transaction has not been mined pending
+  ---
+  duration_ms: 0.137658
+  type: 'test'
+  ...
+# Subtest: keeps missing canonical block pending
+ok 129 - keeps missing canonical block pending
+  ---
+  duration_ms: 0.117959
+  type: 'test'
+  ...
+# Subtest: keeps missing head pending
+ok 130 - keeps missing head pending
+  ---
+  duration_ms: 0.153882
+  type: 'test'
+  ...
+# Subtest: keeps head behind receipt pending
+ok 131 - keeps head behind receipt pending
+  ---
+  duration_ms: 8.543682
+  type: 'test'
+  ...
+# Subtest: keeps one fewer confirmation than policy pending
+ok 132 - keeps one fewer confirmation than policy pending
+  ---
+  duration_ms: 0.392853
+  type: 'test'
+  ...
+# Subtest: one-confirmation policy is explicit and cannot be zero or fractional
+ok 133 - one-confirmation policy is explicit and cannot be zero or fractional
+  ---
+  duration_ms: 5.47809
+  type: 'test'
+  ...
+# Subtest: base-unit amount must be positive uint256 decimal text, with no floating-point coercion
+ok 134 - base-unit amount must be positive uint256 decimal text, with no floating-point coercion
+  ---
+  duration_ms: 12.989772
+  type: 'test'
+  ...
+# Subtest: zero-address mint or burn expectations are not classified as payments
+ok 135 - zero-address mint or burn expectations are not classified as payments
+  ---
+  duration_ms: 4.603027
+  type: 'test'
+  ...
+# Subtest: token sender may differ from transaction submitter without implying human authorization
+ok 136 - token sender may differ from transaction submitter without implying human authorization
+  ---
+  duration_ms: 20.426221
+  type: 'test'
+  ...
+# Subtest: well-formed unrelated events do not replace or obscure the expected token event
+ok 137 - well-formed unrelated events do not replace or obscure the expected token event
+  ---
+  duration_ms: 1.066252
+  type: 'test'
+  ...
+# Subtest: fixture CLI differentiates offline replay and exits nonzero for pending/refused evidence
+ok 138 - fixture CLI differentiates offline replay and exits nonzero for pending/refused evidence
+  ---
+  duration_ms: 993.426593
+  type: 'test'
+  ...
+# Subtest: invalid CLI options and malformed fixture never report success
+ok 139 - invalid CLI options and malformed fixture never report success
+  ---
+  duration_ms: 1610.735331
+  type: 'test'
+  ...
+# Subtest: RPC adapter reads canonical block by number and only calls read methods
+ok 140 - RPC adapter reads canonical block by number and only calls read methods
+  ---
+  duration_ms: 168.483793
+  type: 'test'
+  ...
+# Subtest: RPC wrong-chain gate stops before fetching payment records
+ok 141 - RPC wrong-chain gate stops before fetching payment records
+  ---
+  duration_ms: 15.266904
+  type: 'test'
+  ...
+# Subtest: RPC CLI reports transport uncertainty as pending and does not leak provider URL credentials
+ok 142 - RPC CLI reports transport uncertainty as pending and does not leak provider URL credentials
+  ---
+  duration_ms: 328.03234
+  type: 'test'
+  ...
+# Subtest: RPC adapter rejects mismatched JSON-RPC request IDs
+ok 143 - RPC adapter rejects mismatched JSON-RPC request IDs
+  ---
+  duration_ms: 24.937689
+  type: 'test'
+  ...
+# Subtest: after restart, retrieve the original result without another claim or storing the body
+ok 144 - after restart, retrieve the original result without another claim or storing the body
+  ---
+  duration_ms: 167.778814
+  type: 'test'
+  ...
+# Subtest: no network for unsupported sellers, uncertain transfers, foreign origins or expired jobs
+ok 145 - no network for unsupported sellers, uncertain transfers, foreign origins or expired jobs
+  ---
+  duration_ms: 16.292143
+  type: 'test'
+  ...
+# Subtest: refuse unsafe links, payment challenges, redirects and foreign results without fallback
+ok 146 - refuse unsafe links, payment challenges, redirects and foreign results without fallback
+  ---
+  duration_ms: 88.204536
+  type: 'test'
+  ...
+1..146
+# tests 146
+# suites 0
+# pass 146
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 6965.732687

@@ -1,0 +1,99 @@
+{
+  "synthetic": true,
+  "source": "In-memory EthereumJS EVM, Safe 1.5.0 and token recorder. No chain or signatures.",
+  "before": {
+    "status": "matched",
+    "code": "UNUSED_GRANT_OBSERVED",
+    "scope": "safe-module-read-only",
+    "authorizesExecution": false,
+    "observedAt": "2026-12-22T22:27:55.957Z",
+    "block": {
+      "number": "8",
+      "hash": "0x0000000000000000000000000000000000000000000000000000000000000008",
+      "timestamp": "1797948000"
+    },
+    "module": "0xb35b8b030a4bc592ea8ccf3684512ce083f108dc",
+    "operation": "erc20.transfer",
+    "intentId": "report-42",
+    "asset": "0x036CbD53842c5426634e7929541eC2318f3dCF7e",
+    "chainId": "84532",
+    "route": {
+      "safe": "0x15452EC016c4dc8c549E7fe6Ff4b26324Ea8b7A4",
+      "agent": "0x2222222222222222222222222222222222222222",
+      "recipient": "0x3333333333333333333333333333333333333333",
+      "perPaymentLimit": "12000000",
+      "budgetLimit": "20000000",
+      "expiresAt": "1797951600",
+      "policyId": "human-v1",
+      "resourceId": "weather"
+    },
+    "grant": {
+      "requestId": "original-42",
+      "amount": "10000000",
+      "used": false
+    },
+    "committed": "10000000",
+    "stopped": false,
+    "otherAuthority": {
+      "owners": [
+        "0x1111111111111111111111111111111111111111"
+      ],
+      "threshold": "1",
+      "modules": [
+        "0xb35b8b030a4BC592Ea8ccf3684512CE083f108dC"
+      ],
+      "truncated": false,
+      "agentAllowance": "0",
+      "otherAllowances": "unexamined",
+      "otherAccounts": "outside scope"
+    }
+  },
+  "after": {
+    "status": "refused",
+    "code": "GRANT_USED",
+    "scope": "safe-module-read-only",
+    "authorizesExecution": false,
+    "observedAt": "2026-12-22T22:27:56.319Z",
+    "block": {
+      "number": "13",
+      "hash": "0x000000000000000000000000000000000000000000000000000000000000000d",
+      "timestamp": "1797948000"
+    },
+    "module": "0xb35b8b030a4bc592ea8ccf3684512ce083f108dc",
+    "operation": "erc20.transfer",
+    "intentId": "report-42",
+    "asset": "0x036CbD53842c5426634e7929541eC2318f3dCF7e",
+    "chainId": "84532",
+    "route": {
+      "safe": "0x15452EC016c4dc8c549E7fe6Ff4b26324Ea8b7A4",
+      "agent": "0x2222222222222222222222222222222222222222",
+      "recipient": "0x3333333333333333333333333333333333333333",
+      "perPaymentLimit": "12000000",
+      "budgetLimit": "20000000",
+      "expiresAt": "1797951600",
+      "policyId": "human-v1",
+      "resourceId": "weather"
+    },
+    "grant": {
+      "requestId": "original-42",
+      "amount": "10000000",
+      "used": true
+    },
+    "committed": "10000000",
+    "stopped": false,
+    "otherAuthority": {
+      "owners": [
+        "0x1111111111111111111111111111111111111111"
+      ],
+      "threshold": "1",
+      "modules": [
+        "0xb35b8b030a4BC592Ea8ccf3684512CE083f108dC"
+      ],
+      "truncated": false,
+      "agentAllowance": "0",
+      "otherAllowances": "unexamined",
+      "otherAccounts": "outside scope"
+    }
+  },
+  "recordedUnitsAfterStop": "10000000"
+}

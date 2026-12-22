@@ -1,0 +1,3 @@
+v24.22.3
+@modelcontextprotocol/sdk@1.32.3
+PASS. MCP SDK client + in-memory test server. One original status lookup, signed stayed pending. No Coinbase or RPC connection.

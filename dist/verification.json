@@ -1,0 +1,11 @@
+{
+  "tests": {
+    "passed": 146,
+    "total": 146,
+    "failed": 0,
+    "skipped": 0,
+    "cancelled": 0
+  },
+  "portable": false,
+  "sourceRevision": "578f88f544c3874132354dd7c6ceb83feda46892"
+}
