@@ -1,0 +1,345 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#f5f7fb" />
+    <meta
+      name="description"
+      content="Explore an x402 payment timeout, protect the original purchase and replay the synthetic evidence."
+    />
+    <title>PayLatch · Payment lab</title>
+    <link rel="icon" href="./assets/latch.svg" />
+    <link rel="stylesheet" href="./style.css" />
+    <script type="module" src="./app.mjs"></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to the lab</a>
+    <header>
+      <div class="wrap bar">
+        <a class="brand" href="#lab"
+          ><img width="36" height="36" src="./assets/latch.svg" alt="" />PayLatch</a
+        >
+        <nav role="tablist" aria-label="Sections">
+          <button
+            type="button"
+            class="active"
+            role="tab"
+            id="tab-lab"
+            aria-controls="panel-lab"
+            aria-selected="true"
+            data-tab="lab"
+          >
+            <i data-icon="flask-conical"></i>Payment lab
+          </button>
+          <button
+            type="button"
+            role="tab"
+            id="tab-evidence"
+            aria-controls="panel-evidence"
+            aria-selected="false"
+            tabindex="-1"
+            data-tab="evidence"
+          >
+            <i data-icon="receipt-text"></i>Evidence inspector
+          </button>
+          <button
+            type="button"
+            role="tab"
+            id="tab-notes"
+            aria-controls="panel-notes"
+            aria-selected="false"
+            tabindex="-1"
+            data-tab="notes"
+          >
+            <i data-icon="book-open-text"></i>Integration notes
+          </button>
+        </nav>
+        <div class="right">
+          <span class="mode">Synthetic mode</span
+          ><a
+            class="button pack"
+            aria-label="Download review pack"
+            href="./PayLatch_Coinbase_Review_Pack.zip"
+            download
+            ><i data-icon="download"></i>Review pack</a
+          >
+        </div>
+      </div>
+    </header>
+    <main class="wrap" id="main">
+      <div id="fatal-error" role="alert" hidden></div>
+      <section id="panel-lab" role="tabpanel" aria-labelledby="tab-lab">
+        <div class="heading">
+          <div>
+            <h1>Payment lab</h1>
+            <p>Simulate an x402 purchase and recover from failures without moving funds.</p>
+          </div>
+          <button class="button" id="export-run" disabled>
+            <i data-icon="file-down"></i>Export evidence
+          </button>
+        </div>
+        <section class="panel" aria-label="Payment simulation">
+          <div class="toolbar">
+            <div class="scenario-picker">
+              <button id="selector" aria-controls="scenario-list" aria-expanded="false">
+                <span class="square"><i data-icon="layers"></i></span>
+                <span
+                  ><span class="kicker" id="scenario-kicker">Scenario</span
+                  ><strong id="scenario-title">Loading scenarios</strong></span
+                >
+                <i data-icon="chevron-down"></i>
+              </button>
+              <div id="scenario-list" hidden></div>
+            </div>
+            <div class="actions">
+              <button class="button subtle" id="reset-button" disabled>
+                <i data-icon="rotate-ccw"></i>Reset
+              </button>
+              <button class="button" id="step-button" disabled>
+                <i data-icon="step-forward"></i>Step event
+              </button>
+              <button class="button primary" id="run-button" disabled>
+                <i data-icon="play"></i>Run scenario
+              </button>
+            </div>
+          </div>
+          <div class="stage">
+            <span id="mobile-amount"></span>
+            <div class="flow">
+              <div class="node" id="authorization-card">
+                <img src="./assets/stage.svg#agent" width="180" height="158" alt="" />
+                <h2>Authorization</h2>
+                <span id="authorization-state" class="pill">Not requested</span>
+              </div>
+              <div class="link" id="first-link"><span id="amount"></span></div>
+              <div class="node" id="payment-card">
+                <img src="./assets/stage.svg#payment" width="180" height="158" alt="" />
+                <h2>Payment</h2>
+                <span id="payment-state" class="pill">Not started</span>
+              </div>
+              <div class="link" id="last-link"><span>Weather report</span></div>
+              <div class="node" id="delivery-card">
+                <img src="./assets/stage.svg#delivery" width="180" height="158" alt="" />
+                <h2>Delivery</h2>
+                <span id="delivery-state" class="pill">Not received</span>
+              </div>
+            </div>
+          </div>
+          <div class="strip">
+            <span id="step-counter"></span><span id="step-progress" aria-hidden="true"></span>
+            <span class="upcoming" id="next-event-label"></span>
+            <button class="button retry" id="retry-button" disabled>
+              <i data-icon="repeat-2"></i>Try a second purchase
+            </button>
+          </div>
+          <div id="action-feedback" role="status" hidden></div>
+        </section>
+        <div class="columns">
+          <div class="stack">
+            <section class="panel padded">
+              <div class="section-title">
+                <h2><i data-icon="history"></i>Event timeline</h2>
+                <button class="inline" id="inspect-current"><i data-icon="braces"></i>Inspect JSON</button>
+              </div>
+              <ol id="timeline"></ol>
+            </section>
+            <section class="panel padded">
+              <details>
+                <summary>
+                  <i data-icon="list-checks"></i>Control checks<i data-icon="chevron-down"></i>
+                </summary>
+                <ul id="checks"></ul>
+              </details>
+            </section>
+          </div>
+          <div class="stack">
+            <section class="panel padded budget">
+              <div class="section-title">
+                <h2><i data-icon="wallet"></i>Spending budget</h2>
+                <span class="muted">Rolling 24h</span>
+              </div>
+              <div class="available">
+                <strong id="budget-available">—</strong> <span>USDC available</span
+                ><span id="budget-limit"></span>
+              </div>
+              <div class="meter" aria-hidden="true">
+                <span id="free"></span><span id="hold"></span><span id="spent"></span>
+              </div>
+              <dl class="metrics">
+                <div>
+                  <dt>Available</dt>
+                  <dd id="balance"></dd>
+                </div>
+                <div>
+                  <dt>Reserved</dt>
+                  <dd id="budget-held"></dd>
+                </div>
+                <div>
+                  <dt>Gross spend</dt>
+                  <dd id="budget-settled"></dd>
+                </div>
+              </dl>
+              <div class="refund">
+                <span>Refunds <strong id="refund-state"></strong></span
+                ><strong id="budget-refunded"></strong>
+              </div>
+              <p id="refund-note" hidden>Returned funds do not increase the spending limit.</p>
+            </section>
+            <section class="panel padded">
+              <details>
+                <summary>
+                  <i data-icon="shield-check"></i>Request &amp; policy<i data-icon="chevron-down"></i>
+                </summary>
+                <dl id="request-details" class="info"></dl>
+              </details>
+            </section>
+          </div>
+        </div>
+      </section>
+      <section id="panel-evidence" role="tabpanel" aria-labelledby="tab-evidence" hidden>
+        <div class="heading">
+          <div>
+            <h1>Evidence inspector</h1>
+            <p>Replay a synthetic lab bundle locally. Keep secrets and signed data out of the editor.</p>
+          </div>
+        </div>
+        <div class="columns">
+          <section class="panel padded editor">
+            <div class="actions">
+              <label class="button" for="evidence-file"
+                ><i data-icon="file-up"></i>Import JSON<input
+                  class="sr-only"
+                  type="file"
+                  id="evidence-file"
+                  accept=".json,application/json"
+              /></label>
+              <button class="button" id="load-current">Load current run</button>
+              <button class="inline" id="download-evidence">
+                <i data-icon="download"></i>Download JSON
+              </button>
+            </div>
+            <label class="sr-only" for="evidence-json">Evidence bundle JSON</label>
+            <textarea
+              id="evidence-json"
+              spellcheck="false"
+              autocomplete="off"
+              autocapitalize="off"
+              placeholder="Load a run, import a file or paste a PayLatch bundle."
+            ></textarea>
+            <div class="section-title">
+              <span id="editor-size" class="muted">No bundle loaded</span
+              ><button class="button primary" id="verify-evidence">
+                <i data-icon="file-check-2"></i>Verify bundle
+              </button>
+            </div>
+          </section>
+          <aside class="panel padded verdict">
+            <span class="square" id="verification-icon"><i data-icon="receipt-text"></i></span>
+            <h2 id="verification-title">Ready to inspect</h2>
+            <p id="verification-copy">
+              Choose a bundle to check its event sequence, decisions and balances.
+            </p>
+            <ul id="verification-errors" hidden></ul>
+            <dl class="info" id="verification-meta"></dl>
+            <button class="button" id="load-verified" disabled>Open verified run in lab</button>
+            <h3>What replay establishes</h3>
+            <p>
+              The supplied events reproduce the recorded outcome. Anyone can construct a consistent
+              simulation. A replay cannot authenticate a payment or delivery.
+            </p>
+          </aside>
+        </div>
+      </section>
+      <section id="panel-notes" role="tabpanel" aria-labelledby="tab-notes" hidden>
+        <div class="heading">
+          <div>
+            <h1>Integration notes</h1>
+            <p>An independent study for Coinbase Developer Platform, Wallet MCP and x402 engineers.</p>
+          </div>
+        </div>
+        <div class="columns">
+          <article class="panel padded">
+            <h2>A timeout should never become a second payment.</h2>
+            <p>
+              Imagine an agent buying a weather report. The seller accepts 10 USDC and the connection drops.
+              Did the money move? Can the agent still get the forecast? Each question needs its own
+              evidence.
+            </p>
+            <h3>Run the failure case</h3>
+            <p>
+              In <button class="inline" id="hero-lab-link">Timeout, then late settlement</button>, select
+              <b>Step event</b> to lose the response. Try a second purchase. The original 10 USDC stays
+              reserved. Run the remaining events to see the payment confirmed before the report arrives.
+            </p>
+            <h3>What the operator can do</h3>
+            <p>
+              The included SQLite coordinator allows one synthetic claim per purchase. A restarted worker
+              can check the original request. A seller with a saved job can return its result with a
+              read-only lookup. An expired job leaves the payment record intact.
+            </p>
+            <h3>Where Coinbase fits</h3>
+            <p>
+              The adapter asks Wallet MCP for the status of an existing approval request. A completed status
+              and transaction reference lead to a separate Base Sepolia USDC receipt check. One RPC source
+              can report block depth. It cannot independently establish consensus, human consent or
+              delivery.
+            </p>
+            <p>
+              Completing a Wallet MCP request may submit payment. PayLatch never calls that tool. Autonomous
+              x402 requests have no universal content replay guarantee.
+            </p>
+            <div class="sources">
+              <a
+                href="https://docs.cdp.coinbase.com/ai-agents/coinbase-for-agents/wallet-mcp"
+                rel="noopener noreferrer"
+                target="_blank"
+                >Wallet MCP documentation</a
+              ><a
+                href="https://docs.x402.org/guides/testing-your-x402-resource"
+                rel="noopener noreferrer"
+                target="_blank"
+                >x402 testing guide</a
+              >
+            </div>
+          </article>
+          <aside class="stack">
+            <section class="panel padded">
+              <h2><i data-icon="flask-conical"></i>Scope of this lab</h2>
+              <dl class="info">
+                <dt>Transactions</dt>
+                <dd>Synthetic</dd>
+                <dt>Network label</dt>
+                <dd>Base Sepolia</dd>
+                <dt>Token</dt>
+                <dd>Demo USDC</dd>
+                <dt>Wallet connected</dt>
+                <dd>No</dd>
+                <dt>Funds moved</dt>
+                <dd>None</dd>
+              </dl>
+              <p>
+                The separate Safe module limits one delegated route in a local EVM. Other accounts, owner
+                actions and existing allowances can carry additional authority.
+              </p>
+            </section>
+            <section class="panel padded">
+              <div id="verification-summary">
+                <strong>Engineering review</strong>
+                <p>See the review pack for tests and results.</p>
+              </div>
+              <a class="button primary" href="./PayLatch_Coinbase_Review_Pack.zip" download
+                ><i data-icon="download"></i>Download review pack</a
+              >
+            </section>
+          </aside>
+        </div>
+      </section>
+    </main>
+    <footer class="wrap">
+      <span>PayLatch by Ground Truth · Independent integration study</span
+      ><a href="#notes" id="footer-notes">Synthetic data · No wallet connected</a>
+    </footer>
+    <div class="sr-only" id="announcer" aria-live="polite" aria-atomic="true"></div>
+  </body>
+</html>

@@ -1,0 +1,19 @@
+{
+  "name": "paylatch-safe-lab",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test safe.test.mjs"
+  },
+  "devDependencies": {
+    "@ethereumjs/common": "10.2.0",
+    "@ethereumjs/evm": "10.2.0",
+    "@ethereumjs/util": "10.2.0",
+    "@safe-global/safe-smart-account": "1.5.0",
+    "solc": "0.8.39",
+    "viem": "2.58.15"
+  },
+  "overrides": {
+    "tmp": "0.2.7"
+  }
+}

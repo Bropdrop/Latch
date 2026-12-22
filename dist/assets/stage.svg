@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="base" x2=".87" y2=".5">
+      <stop stop-color="#3a83f0"/><stop offset=".06" stop-color="#2451c1"/><stop offset=".43" stop-color="#233d87"/><stop offset=".53" stop-color="#4a8afd"/><stop offset=".61" stop-color="#1437ad"/><stop offset=".98" stop-color="#102571"/><stop offset="1" stop-color="#72cdff"/>
+    </linearGradient>
+    <linearGradient id="top" x2=".7" y2="1">
+      <stop stop-color="#488fff"/><stop offset=".43" stop-color="#162c84"/><stop offset="1" stop-color="#4076e4"/>
+    </linearGradient>
+    <linearGradient id="ice" x2=".66" y2="1"><stop stop-color="#faffff"/><stop offset=".5" stop-color="#ceeaff"/><stop offset="1" stop-color="#759aff"/></linearGradient>
+    <linearGradient id="white" x2=".17" y2="1"><stop stop-color="white"/><stop offset="1" stop-color="#c2ddff"/></linearGradient>
+    <linearGradient id="edge" x2="1" y2=".27"><stop stop-color="#4f70cb"/><stop offset=".7" stop-color="#8bb4ff"/><stop offset="1" stop-color="#c2deff"/></linearGradient>
+    <linearGradient id="blue" x2=".2" y2="1"><stop stop-color="#6cceff"/><stop offset=".48" stop-color="#3374fd"/><stop offset="1" stop-color="#1545ed"/></linearGradient>
+    <linearGradient id="ink" x2=".28" y2="1"><stop stop-color="#284caa"/><stop offset=".68" stop-color="#0c1f51"/><stop offset="1" stop-color="#152f73"/></linearGradient>
+    <radialGradient id="halo"><stop stop-color="#407eff" stop-opacity=".6"/><stop offset="1" stop-color="#4375fa" stop-opacity="0"/></radialGradient>
+    <filter id="light" x="-1" y="-1" width="3" height="3"><feGaussianBlur stdDeviation="4"/></filter>
+    <path id="plate" d="M20 104 78 81q10-4 20 0l60 23q12 5 0 10l-60 24q-10 4-20 0l-58-24q-12-5 0-10Z"/>
+    <path id="side" d="M14 109v8q0 3 6 5l58 24q10 4 20 0l60-24q6-2 6-5v-8Z"/>
+    <g id="platform">
+      <ellipse cx="89" cy="111" rx="90" ry="50" fill="url(#halo)"/>
+      <use href="#plate" y="11" fill="#337dff" opacity=".44" filter="url(#light)"/>
+      <use href="#side" fill="url(#base)" stroke="#4785ff" stroke-width=".8"/>
+      <use href="#plate" fill="url(#top)" stroke="#87caff" stroke-width="1.35"/>
+      <use href="#plate" transform="translate(10 12) scale(.89)" fill="none" stroke="#93caff" stroke-width=".8"/>
+      <ellipse cx="90" cy="107" rx="41" ry="13" fill="#091955" opacity=".7" filter="url(#light)"/>
+      <path d="m115 136 22-9" stroke="#92f1ff" stroke-width="2" stroke-linecap="round"/>
+    </g>
+    <g id="bot">
+      <path d="M90 32V17" stroke="#88aeff" stroke-width="5"/>
+      <circle cx="90" cy="15" r="7" fill="url(#blue)" stroke="#bfe3ff"/>
+      <ellipse cx="90" cy="15" rx="5" ry="3" fill="#87e6ff" filter="url(#light)"/>
+      <rect x="30" y="52" width="20" height="37" rx="9" fill="url(#blue)" stroke="#bfd7ff" stroke-width="1.4"/>
+      <rect x="42" y="29" width="99" height="79" rx="28" fill="url(#edge)" stroke="#bfd7ff" stroke-width="2"/>
+      <rect x="48" y="29" width="93" height="79" rx="28" fill="url(#ice)" stroke="#f0feff" stroke-width="2"/>
+      <rect x="134" y="52" width="17" height="38" rx="8" fill="url(#blue)" stroke="#d2eeff" stroke-width="1.6"/>
+      <rect x="60" y="46" width="74" height="46" rx="19" fill="url(#ink)" stroke="#86a8eb" stroke-width="2.2"/>
+      <path d="M80 60v13m34-13v13" stroke="#3bdfff" stroke-width="12" stroke-linecap="round" filter="url(#light)"/>
+      <path d="M80 60v13m34-13v13" stroke="#83f5ff" stroke-width="7" stroke-linecap="round"/>
+      <path d="M91 78q6 6 12 0" stroke="#a9efff" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+      <path d="M61 42q6-7 18-7h19" fill="none" stroke="#fff" stroke-width="3.6" stroke-linecap="round"/>
+    </g>
+    <g id="coin" transform="translate(88 62) rotate(12)">
+      <ellipse cx="2" cy="0" rx="60" ry="59" fill="#377bff" opacity=".75" filter="url(#light)"/>
+      <ellipse cx="7" cy="0" rx="51" ry="58" fill="url(#base)" stroke="#6cc2ff" stroke-width="2"/>
+      <ellipse cx="-2" cy="0" rx="51" ry="58" fill="url(#blue)" stroke="url(#white)" stroke-width="2.5"/>
+      <ellipse cx="-2" cy="0" rx="45" ry="51" fill="none" stroke="#a2ddff" stroke-width="1.7"/>
+      <g transform="translate(-2 0) scale(.88 1)" fill="none" stroke="white" stroke-width="5" stroke-linecap="round">
+        <path d="M-15-33a36 36 0 0 0 0 66M15-33a36 36 0 0 1 0 66"/>
+        <path stroke-width="6" d="M13-11C11-23-14-22-14-10s28 6 28 19-26 14-29 2M0-25v6M0 19v6"/>
+      </g>
+    </g>
+    <g id="box" stroke-width="1.5" stroke-linejoin="round">
+      <path d="M39 37 89 14l51 23-51 24Z" fill="url(#white)" stroke="#f5faff"/>
+      <path d="M39 37 89 60v62l-47-23q-3-2-3-6Z" fill="url(#ice)" stroke="#daf3ff"/>
+      <path d="m89 60 51-23v56q0 4-3 6l-48 23Z" fill="url(#edge)" stroke="#c5dbff"/>
+      <path d="M56 29 73 21l51 23-18 8Z" fill="#598dff"/>
+      <path d="M106 52 124 44v26l-5-1-4 6-4-2-5 5Z" fill="url(#blue)"/>
+      <path d="m48 83 13 6m-13 1 21 10" stroke-width="3.7" stroke-linecap="round" stroke="#526db8"/>
+      <path d="M39 38 89 61l51-23" fill="none" stroke="white" stroke-opacity=".7"/>
+    </g>
+  </defs>
+  <view id="agent" viewBox="0 0 180 158"/>
+  <view id="payment" viewBox="180 0 180 158"/>
+  <view id="delivery" viewBox="360 0 180 158"/>
+  <use href="#platform"/><use href="#bot"/>
+  <g transform="translate(180 0)"><use href="#platform"/><use href="#coin"/></g>
+  <g transform="translate(360 0)"><use href="#platform"/><use href="#box"/></g>
+</svg>
